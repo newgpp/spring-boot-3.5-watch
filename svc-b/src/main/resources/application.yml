@@ -2,19 +2,23 @@ server:
   port: 9002
 
 spring:
+  config:
+    # 关键点：Consul 配置中心必须用 ConfigData import 语法
+    import: "optional:consul:127.0.0.1:8500"
   application:
-    name: svc-b
-
+    name: svc-a
   cloud:
     consul:
       host: 127.0.0.1
       port: 8500
       discovery:
-        register: true
         prefer-ip-address: true
         health-check-path: /actuator/health
         health-check-interval: 5s
         deregister: true
+      config:
+        format: YAML
+        data-key: data
 
 management:
   endpoints:

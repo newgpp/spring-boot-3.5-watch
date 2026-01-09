@@ -2,6 +2,9 @@ server:
   port: 9001
 
 spring:
+  config:
+    # 关键点：Consul 配置中心必须用 ConfigData import 语法
+    import: "optional:consul:127.0.0.1:8500"
   application:
     name: svc-a
   cloud:
@@ -13,6 +16,9 @@ spring:
         health-check-path: /actuator/health
         health-check-interval: 5s
         deregister: true
+      config:
+        format: YAML
+        data-key: data
     # Feign 超时：必须配，否则默认很容易“卡死体验”
     openfeign:
       client:
@@ -43,5 +49,4 @@ logging:
 #    org.springframework.cloud.netflix: INFO
 #    feign: DEBUG
     com.felix.demo: INFO
-
 
