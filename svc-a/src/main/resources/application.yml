@@ -1,0 +1,47 @@
+server:
+  port: 9001
+
+spring:
+  application:
+    name: svc-a
+  cloud:
+    consul:
+      host: 127.0.0.1
+      port: 8500
+      discovery:
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 5s
+        deregister: true
+    # Feign 超时：必须配，否则默认很容易“卡死体验”
+    openfeign:
+      client:
+        config:
+          default:
+            loggerLevel: FULL
+            connectTimeout: 1000
+            readTimeout: 3000
+    # LoadBalancer 缓存：决定“实例下线多久被避开”
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+
+logging:
+  level:
+    root: INFO
+#    org.springframework.cloud.openfeign: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
+    org.springframework.cloud.client.loadbalancer: DEBUG
+#    org.springframework.cloud.consul: DEBUG
+#    org.springframework.cloud.netflix: INFO
+#    feign: DEBUG
+    com.felix.demo: INFO
+
+

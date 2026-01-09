@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gw
+
+  cloud:
+    consul:
+      host: 127.0.0.1
+      port: 8500
+      discovery:
+        register: true
+        prefer-ip-address: true
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+management:
+  endpoint:
+    gateway:
+      access: read_only   # 或 unrestricted（不建议）
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+
+logging:
+  level:
+    org.springframework.cloud.consul.discovery: DEBUG
+    org.springframework.cloud.client.discovery: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
